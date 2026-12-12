@@ -1,0 +1,41 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Select the MEATER probe to add. Take the probe out of its charger and close the MEATER app first, or the probe is not in the list.",
+        "data": {
+          "address": "Probe"
+        },
+        "data_description": {
+          "address": "The MEATER probe that Home Assistant sees over Bluetooth."
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Do you want to add {name}? Home Assistant keeps a connection to the probe. While Home Assistant is connected, the MEATER app cannot connect to the probe."
+      }
+    },
+    "abort": {
+      "already_configured": "The probe is already configured.",
+      "no_devices_found": "Home Assistant does not see a MEATER probe. Take the probe out of its charger, close the MEATER app and try again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "tip_temperature": {
+        "name": "Tip temperature"
+      },
+      "ambient_temperature": {
+        "name": "Ambient temperature"
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "Could not find the MEATER probe {address}. The probe does not advertise while it is in its charger or connected to the MEATER app."
+    },
+    "cannot_connect": {
+      "message": "Could not connect to the MEATER probe {address}: {error}"
+    }
+  }
+}

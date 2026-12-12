@@ -1,0 +1,6 @@
+{
+  "name": "MEATER BLE",
+  "homeassistant": "2026.12.0",
+  "zip_release": true,
+  "filename": "meater_ble.zip"
+}
