@@ -30,7 +30,7 @@
     "aiomeater_ble"
   ],
   "requirements": [
-    "aiomeater-ble==0.1.0"
+    "aiomeater-ble==1.0.0"
   ],
   "version": "0.1.0"
 }

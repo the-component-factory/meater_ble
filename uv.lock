@@ -211,7 +211,7 @@ wheels = [
 [[package]]
 name = "aiomeater-ble"
 version = "0.1.0"
-source = { git = "https://github.com/the-component-factory/python-meater-ble?branch=add-client#f270973f6b2332da3428cb1b2a034b82f608f60b" }
+source = { git = "https://github.com/the-component-factory/python-meater-ble?rev=1fcb97a1bef797928ee99e27787d9e4cc44060f7#1fcb97a1bef797928ee99e27787d9e4cc44060f7" }
 dependencies = [
     { name = "bleak" },
     { name = "bleak-retry-connector" },
@@ -1692,7 +1692,7 @@ dev = [
 [package.metadata.requires-dev]
 dev = [
     { name = "aiohasupervisor", specifier = "==0.11.0" },
-    { name = "aiomeater-ble", git = "https://github.com/the-component-factory/python-meater-ble?branch=add-client" },
+    { name = "aiomeater-ble", git = "https://github.com/the-component-factory/python-meater-ble?rev=1fcb97a1bef797928ee99e27787d9e4cc44060f7" },
     { name = "aiousbwatcher", specifier = "==1.1.2" },
     { name = "dbus-fast", specifier = "==5.2.0" },
     { name = "mypy", specifier = "==2.4.1" },
