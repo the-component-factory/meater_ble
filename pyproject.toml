@@ -9,7 +9,7 @@ dev = [
     # Requirements of the bluetooth integration and of the hassio and usb
     # integrations that it imports. pytest-homeassistant does not install them.
     "aiohasupervisor==0.11.0",
-    "aiomeater-ble",
+    "aiomeater-ble==1.0.0",
     "aiousbwatcher==1.1.2",
     "dbus-fast==5.2.0",
     "mypy==2.4.1",
@@ -21,10 +21,6 @@ dev = [
 
 [tool.uv]
 package = false
-
-[tool.uv.sources]
-# aiomeater-ble is not on PyPI yet.
-aiomeater-ble = { git = "https://github.com/the-component-factory/python-meater-ble", rev = "1fcb97a1bef797928ee99e27787d9e4cc44060f7" }
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

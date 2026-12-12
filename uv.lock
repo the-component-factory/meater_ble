@@ -210,11 +210,15 @@ wheels = [
 
 [[package]]
 name = "aiomeater-ble"
-version = "0.1.0"
-source = { git = "https://github.com/the-component-factory/python-meater-ble?rev=1fcb97a1bef797928ee99e27787d9e4cc44060f7#1fcb97a1bef797928ee99e27787d9e4cc44060f7" }
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bleak" },
     { name = "bleak-retry-connector" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5f/c7/7432d5c2bd9969406f3033f29a11b64a97c34b3e40af916f92d8a0ccfb71/aiomeater_ble-1.0.0.tar.gz", hash = "sha256:d093f33a6d727954b5279a344bad99fa349ad03b0643d6c14318632845d09eed", size = 8415, upload-time = "2026-12-12T14:12:25.046Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/99/9b/c2cad63980f8cdf6a551ee84e6b91b464479d8731a804433153fc85214c4/aiomeater_ble-1.0.0-py3-none-any.whl", hash = "sha256:9c1df5247afc5633e4408b47f596c30849cf072dfab187e96258a805a7e39b20", size = 9112, upload-time = "2026-12-12T14:12:24.078Z" },
 ]
 
 [[package]]
@@ -1692,7 +1696,7 @@ dev = [
 [package.metadata.requires-dev]
 dev = [
     { name = "aiohasupervisor", specifier = "==0.11.0" },
-    { name = "aiomeater-ble", git = "https://github.com/the-component-factory/python-meater-ble?rev=1fcb97a1bef797928ee99e27787d9e4cc44060f7" },
+    { name = "aiomeater-ble", specifier = "==1.0.0" },
     { name = "aiousbwatcher", specifier = "==1.1.2" },
     { name = "dbus-fast", specifier = "==5.2.0" },
     { name = "mypy", specifier = "==2.4.1" },
