@@ -15,9 +15,10 @@ Each probe is a device with these sensors:
 
 - **Tip temperature**: the temperature at the tip of the probe, in the meat.
 - **Ambient temperature**: the temperature of the air around the probe. The MEATER and MEATER+ measure it in the handle and correct it with the tip temperature, like the MEATER app does. The MEATER Pro and MEATER 2 Plus report it from the sensor in the handle.
+- **Internal temperature 1 to 4**: only on the MEATER Pro and MEATER 2 Plus. These are the four sensors between the tip and the handle. Sensor 1 is the closest to the tip.
 - **Battery**: the battery level of the probe. The MEATER and MEATER+ report it in steps of 10 %.
 
-The device shows the firmware revision that the probe reports, when the probe has one.
+The device shows the serial number, firmware revision and hardware revision that the probe reports, when the probe has them.
 
 ### Data updates
 
@@ -101,7 +102,6 @@ automation:
 - While the MEATER app or the MEATER Block is connected to the probe, the probe does not advertise and Home Assistant cannot connect.
 - The probe does not advertise while it is in its charger. The sensors are unavailable until you take the probe out.
 - The integration does not show cook programs, target temperatures or time estimates. These are features of the MEATER app and the MEATER Cloud, not of the probe.
-- The MEATER Pro and MEATER 2 Plus have more sensors along the probe. The integration shows the tip and the handle sensor.
 - The data formats come from community reverse engineering, not from Apption Labs. A firmware update can change them.
 
 ## Troubleshooting

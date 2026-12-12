@@ -75,7 +75,9 @@ def mock_probe() -> Generator[MagicMock]:
         probe.connected = True
         probe.temperatures = MeaterTemperatures(tip=22.0, ambient=25.125)
         probe.battery = 80
+        probe.serial_number = "12F1F82804D54FB6"
         probe.firmware_revision = "v1.0.5_4"
+        probe.hardware_revision = "01|00"
         probe.callbacks = []
 
         def _register_callback(callback: MagicMock) -> MagicMock:

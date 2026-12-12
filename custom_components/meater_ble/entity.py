@@ -22,5 +22,7 @@ class MeaterEntity(CoordinatorEntity[MeaterCoordinator]):
             connections={(CONNECTION_BLUETOOTH, address)},
             name=coordinator.config_entry.title,
             manufacturer="Apption Labs",
+            serial_number=coordinator.probe.serial_number,
             sw_version=coordinator.probe.firmware_revision,
+            hw_version=coordinator.probe.hardware_revision,
         )
