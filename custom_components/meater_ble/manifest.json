@@ -1,0 +1,36 @@
+{
+  "domain": "meater_ble",
+  "name": "MEATER BLE",
+  "bluetooth": [
+    {
+      "service_uuid": "a75cc7fc-c956-488f-ac2a-2dbc08b63a04"
+    },
+    {
+      "service_uuid": "c9e2746c-59f1-4e54-a0dd-e1e54555cf8b"
+    }
+  ],
+  "categories": [
+    "appliances_cleaning.cooking"
+  ],
+  "codeowners": [
+    "@joostlek"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "bluetooth"
+  ],
+  "dependencies": [
+    "bluetooth"
+  ],
+  "documentation": "https://github.com/the-component-factory/meater_ble",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/the-component-factory/meater_ble/issues",
+  "loggers": [
+    "aiomeater_ble"
+  ],
+  "requirements": [
+    "aiomeater-ble==0.1.0"
+  ],
+  "version": "0.1.0"
+}
