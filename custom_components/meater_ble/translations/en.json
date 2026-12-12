@@ -27,6 +27,9 @@
       },
       "ambient_temperature": {
         "name": "Ambient temperature"
+      },
+      "internal_temperature": {
+        "name": "Internal temperature {number}"
       }
     }
   },

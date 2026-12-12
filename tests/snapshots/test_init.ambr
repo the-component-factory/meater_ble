@@ -13,7 +13,7 @@
     }),
     'disabled_by': None,
     'entry_type': None,
-    'hw_version': None,
+    'hw_version': '01|00',
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -28,7 +28,7 @@
     'model_id': None,
     'name': 'MEATER 5EEF',
     'name_by_user': None,
-    'serial_number': None,
+    'serial_number': '12F1F82804D54FB6',
     'sw_version': 'v1.0.5_4',
     'via_device_id': None,
   })

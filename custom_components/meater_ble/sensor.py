@@ -67,8 +67,30 @@ async def async_setup_entry(
 ) -> None:
     """Set up the MEATER sensors."""
     coordinator = entry.runtime_data
+    descriptions = list(SENSORS)
+    if temperatures := coordinator.probe.temperatures:
+        descriptions.extend(
+            _internal_temperature(index) for index in range(len(temperatures.internal))
+        )
     async_add_entities(
-        MeaterSensor(coordinator, description) for description in SENSORS
+        MeaterSensor(coordinator, description) for description in descriptions
+    )
+
+
+def _internal_temperature(index: int) -> MeaterSensorEntityDescription:
+    """Describe a sensor between the tip and the handle, numbered from the tip."""
+    number = index + 1
+    return MeaterSensorEntityDescription(
+        key=f"internal_temperature_{number}",
+        translation_key="internal_temperature",
+        translation_placeholders={"number": str(number)},
+        device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        suggested_display_precision=1,
+        value_fn=lambda probe: (
+            probe.temperatures.internal[index] if probe.temperatures else None
+        ),
     )
 
 

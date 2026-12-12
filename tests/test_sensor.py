@@ -176,3 +176,29 @@ async def test_no_reconnect_while_connected(
 
     mock_probe.connect.assert_not_called()
     assert hass.states.get(TIP).state == "22.0"
+
+
+async def test_internal_temperatures(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry, mock_probe: MagicMock
+) -> None:
+    """Test a probe with sensors between the tip and the handle."""
+    mock_probe.temperatures = MeaterTemperatures(
+        tip=19.90625,
+        ambient=20.9375,
+        internal=(19.9375, 19.9375, 19.96875, 19.96875),
+    )
+    inject_bluetooth_service_info(hass, MEATER_SERVICE_INFO)
+    await setup_integration(hass, mock_config_entry)
+
+    assert [
+        hass.states.get(f"sensor.meater_5eef_internal_temperature_{number}").state
+        for number in range(1, 5)
+    ] == ["19.9375", "19.9375", "19.96875", "19.96875"]
+
+    mock_probe.temperatures = None
+    _push(mock_probe)
+    await hass.async_block_till_done()
+
+    assert (
+        hass.states.get("sensor.meater_5eef_internal_temperature_1").state == "unknown"
+    )
